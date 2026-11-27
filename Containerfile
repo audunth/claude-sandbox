@@ -27,7 +27,7 @@ RUN mkdir -p /home/appuser/.local/bin
 # OCI images, which cannot store SHELL, so buildah warns at every step after it.
 # TinyTeX before Claude, so Claude updates reuse the TinyTeX layer
 RUN bash -o pipefail -c 'curl -fsSL https://tinytex.yihui.org/install-bin-unix.sh | sh'
-RUN tlmgr install revtex pgf textcase
+RUN tlmgr install revtex pgf textcase standalone
 
 # The container is removed on exit, so Claude Code's own updates would be lost
 # and downloaded again every session. Upgrade by rebuilding instead: on --build
